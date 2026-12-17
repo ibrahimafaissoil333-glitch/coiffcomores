@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# Base de données locale
+db.sqlite3
+db.sqlite3-journal
+
+# Fichiers envoyés par les utilisateurs (photos, logos)
+media/
+
+# Fichiers statiques collectés
+staticfiles/
+
+# Réglages secrets
+.env
+
+# macOS
+.DS_Store
+
+# Éditeurs
+.vscode/
+.idea/

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages — {{ salon.nom }}</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#F4F7F6; color:#182723; }
+    header { background:linear-gradient(120deg,#12715E,#0C4F42); color:#fff; padding:20px 18px; }
+    .top { max-width:600px; margin:0 auto; }
+    .back { color:#cfeae2; text-decoration:none; font-size:14px; }
+    header h1 { font-size:22px; margin-top:8px; }
+    header .sub { color:#cfeae2; font-size:14px; }
+    .wrap { max-width:600px; margin:18px auto 40px; padding:0 16px; display:grid; gap:12px; }
+    .card { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(12,79,66,.08); padding:16px; }
+    .mtop { display:flex; justify-content:space-between; align-items:center; }
+    .mnom { font-weight:700; font-size:16px; }
+    .mdate { font-size:12px; color:#9ca3af; }
+    .mtel { font-size:13px; color:#12715E; text-decoration:none; font-weight:600; }
+    .mtxt { font-size:15px; color:#374151; margin-top:8px; line-height:1.5; white-space:pre-wrap; }
+    .empty { text-align:center; color:#9ca3af; padding:40px 20px; }
+  </style>
+<style>
+/* === Mode sombre automatique === */
+@media (prefers-color-scheme: dark) {
+  body { background:#101713 !important; color:#e6ece9 !important; }
+  .card, .pub, .vide, .empty, .menu-pop { background:#1a241f !important; border-color:#2b3a33 !important; box-shadow:0 2px 12px rgba(0,0,0,.45) !important; }
+  h2, .card h2 { color:#5fcaa9 !important; }
+  h3, .card h3, .salon-nom, .pub-salon, .cnom, .rnom, .mnom { color:#5fcaa9 !important; }
+  .chip { background:#1a241f !important; border-color:#2b3a33 !important; color:#d4ddd9 !important; }
+  .chip.active { background:#12715E !important; border-color:#12715E !important; color:#fff !important; }
+  input, select, textarea { background:#101713 !important; border-color:#2b3a33 !important; color:#e6ece9 !important; }
+  .search input { background:#1a241f !important; }
+  .label, .lieu, .pub-date, .mdate, .hint, .count, .filtre-titre, .cspe, .pub-loc, .soon, .section { color:#9fb0aa !important; }
+  .row, .off, .srow, .lien, a.contact, .coif-top, .pub, .menu-user { border-color:#2b3a33 !important; }
+  a.contact, .lien, .menu-pop a, .desc, .pub-contenu, .mtxt, .rinfo, .cnom { color:#e6ece9 !important; }
+  .menu-pop a:hover, .actions a:hover { background:#24322c !important; }
+  .actions a { background:#24322c !important; color:#aee7d4 !important; }
+  .vide, .empty { color:#8aa29a !important; }
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312715E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="back" href="{% url 'mon_espace' %}">‹ Mon espace</a>
+      <h1>💬 Messages reçus</h1>
+      <div class="sub">✂️ {{ salon.nom }}</div>
+    </div>
+  </header>
+  <div class="wrap">
+    {% for m in liste_messages %}
+      <div class="card">
+        <div class="mtop">
+          <span class="mnom">{{ m.nom_client }}</span>
+          <span class="mdate">{{ m.cree_le|date:"d/m/Y à H:i" }}</span>
+        </div>
+        {% if m.telephone_client %}<a class="mtel" href="tel:{{ m.telephone_client }}">📞 {{ m.telephone_client }}</a>{% endif %}
+        <div class="mtxt">{{ m.contenu }}</div>
+      </div>
+    {% empty %}
+      <div class="card empty">Aucun message reçu pour le moment.</div>
+    {% endfor %}
+  </div>
+<div id="cookie-banner" style="position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#0C4F42;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:1000;font-size:14px;">
+  <span>🍪 Ce site utilise des cookies pour ameliorer votre experience.</span>
+  <span style="display:flex;gap:8px;">
+    <button onclick="refuseCookies()" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer;">Refuser</button>
+    <button onclick="acceptCookies()" style="background:#fff;color:#0C4F42;border:none;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer;">Accepter</button>
+  </span>
+</div>
+<script>
+  (function(){try{if(localStorage.getItem('cookies_choice')){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}}catch(e){}})();
+  function hideCookie(){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}
+  function acceptCookies(){try{localStorage.setItem('cookies_choice','accepted');}catch(e){}hideCookie();}
+  function refuseCookies(){try{localStorage.setItem('cookies_choice','refused');}catch(e){}hideCookie();}
+</script>
+</body>
+</html>

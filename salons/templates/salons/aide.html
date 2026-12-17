@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Centre d'aide — Coiff'Comores</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:#F4F7F6; color:#182723; }
+    header { background:linear-gradient(120deg,#12715E,#0C4F42); color:#fff; padding:20px 18px; }
+    .top { max-width:640px; margin:0 auto; }
+    .back { color:#cfeae2; text-decoration:none; font-size:14px; }
+    header h1 { font-size:22px; margin-top:8px; }
+    header .sub { color:#cfeae2; font-size:14px; }
+    .wrap { max-width:640px; margin:18px auto 60px; padding:0 16px; display:grid; gap:12px; }
+    details { background:#fff; border-radius:14px; box-shadow:0 2px 10px rgba(12,79,66,.08); padding:4px 18px; }
+    summary { list-style:none; cursor:pointer; padding:14px 0; font-weight:600; font-size:15px; display:flex; justify-content:space-between; align-items:center; }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:"+"; color:#12715E; font-size:22px; font-weight:400; }
+    details[open] summary::after { content:"−"; }
+    .rep { padding:0 0 16px; font-size:15px; color:#374151; line-height:1.6; }
+    .contact-card { background:#E7F3EF; border-radius:14px; padding:18px; text-align:center; }
+    .contact-card h2 { font-size:15px; color:#0C4F42; margin-bottom:6px; }
+    .contact-card p { font-size:14px; color:#2d5248; }
+  </style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312715E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/svg%3E">
+<style>
+@media (prefers-color-scheme: dark) {
+  body { background:#101713 !important; color:#e6ece9 !important; }
+  details, .contact-card { background:#1a241f !important; }
+  .rep { color:#c9d4cf !important; }
+  .contact-card h2, .contact-card p { color:#aee7d4 !important; }
+}
+</style>
+</head>
+<body>
+  <header>
+    <div class="top">
+      <a class="back" href="{% url 'liste_salons' %}">‹ Accueil</a>
+      <h1>❓ Centre d'aide</h1>
+      <div class="sub">Les réponses aux questions fréquentes</div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <details>
+      <summary>Comment réserver un rendez-vous ?</summary>
+      <div class="rep">Ouvrez la fiche d'un salon, cliquez sur <strong>Réserver</strong>, choisissez un service, un coiffeur et une date, puis envoyez. Le salon reçoit votre demande et vous recontacte pour confirmer.</div>
+    </details>
+    <details>
+      <summary>Dois-je créer un compte pour réserver ?</summary>
+      <div class="rep">Non, vous pouvez réserver sans compte. Mais avec un compte, votre nom et votre téléphone sont déjà pré-remplis, et vous retrouvez plus facilement vos informations.</div>
+    </details>
+    <details>
+      <summary>Comment contacter un salon ?</summary>
+      <div class="rep">Tout passe par l'application : cliquez sur <strong>Envoyer un message</strong> sur la fiche du salon. Le salon reçoit votre message avec votre numéro et vous répond.</div>
+    </details>
+    <details>
+      <summary>Je suis un salon, comment m'inscrire ?</summary>
+      <div class="rep">Créez un compte en choisissant <strong>« Un salon »</strong>. Vous arrivez dans <strong>Mon espace</strong> où vous pouvez créer votre salon, ajouter vos services, vos coiffeurs, vos photos et gérer vos rendez-vous.</div>
+    </details>
+    <details>
+      <summary>Comment gérer les coiffeurs et leurs disponibilités ?</summary>
+      <div class="rep">Dans <strong>Mon espace → Coiffeurs</strong>, ajoutez chaque coiffeur (avec photo), marquez-le disponible ou absent, et ajoutez ses jours d'absence. Les clients voient qui est disponible.</div>
+    </details>
+    <details>
+      <summary>Comment laisser un avis ?</summary>
+      <div class="rep">En bas de la fiche d'un salon, donnez une note en étoiles et un commentaire. Vous pouvez publier votre avis en anonyme si vous le souhaitez.</div>
+    </details>
+    <details>
+      <summary>J'ai oublié mon mot de passe</summary>
+      <div class="rep">Sur la page de connexion, cliquez sur <strong>« Mot de passe oublié ? »</strong> et suivez les instructions.</div>
+    </details>
+
+    <div class="contact-card">
+      <h2>Besoin d'aide supplémentaire ?</h2>
+      <p>Écrivez-nous à contact@coiffcomores.com</p>
+    </div>
+  </div>
+<div id="cookie-banner" style="position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#0C4F42;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:1000;font-size:14px;">
+  <span>🍪 Ce site utilise des cookies pour ameliorer votre experience.</span>
+  <span style="display:flex;gap:8px;">
+    <button onclick="refuseCookies()" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer;">Refuser</button>
+    <button onclick="acceptCookies()" style="background:#fff;color:#0C4F42;border:none;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer;">Accepter</button>
+  </span>
+</div>
+<script>
+  (function(){try{if(localStorage.getItem('cookies_choice')){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}}catch(e){}})();
+  function hideCookie(){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}
+  function acceptCookies(){try{localStorage.setItem('cookies_choice','accepted');}catch(e){}hideCookie();}
+  function refuseCookies(){try{localStorage.setItem('cookies_choice','refused');}catch(e){}hideCookie();}
+</script>
+</body>
+</html>

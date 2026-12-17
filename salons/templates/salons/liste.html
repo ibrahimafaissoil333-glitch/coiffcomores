@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coiff'Comores</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F4F7F6; color: #182723; }
+        .header { background: linear-gradient(120deg,#12715E,#0C4F42); color: #fff; padding: 22px 16px 26px; }
+        .brand { display: flex; align-items: center; gap: 10px; max-width: 900px; margin: 0 auto; }
+        .brand svg { flex: none; }
+        .brand h1 { font-size: 22px; letter-spacing: .3px; }
+        .brand p { font-size: 13px; opacity: .9; margin-top: 2px; }
+        .account-bar { max-width: 900px; margin: 0 auto 12px; display: flex; justify-content: flex-end; }
+        .menu { position: relative; }
+        .menu summary { list-style: none; cursor: pointer; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; }
+        .menu summary::-webkit-details-marker { display: none; }
+        .bars, .bars::before, .bars::after { display: block; width: 20px; height: 2px; background: #fff; border-radius: 2px; }
+        .bars { position: relative; }
+        .bars::before { content: ''; position: absolute; top: -6px; }
+        .bars::after { content: ''; position: absolute; top: 6px; }
+        .menu-pop { position: absolute; right: 0; top: 50px; background: #fff; border-radius: 14px; box-shadow: 0 10px 28px rgba(0,0,0,.20); min-width: 210px; padding: 6px; z-index: 30; }
+        .menu-pop a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; color: #182723; text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 9px; }
+        .menu-pop a .ic, .menu-user .ic { color: #2f9e7e; flex: none; }
+        .menu-pop a:hover { background: #F4F7F6; }
+        .menu-user { display: flex; align-items: center; gap: 12px; padding: 10px 14px; font-size: 13px; color: #6B7C77; border-bottom: 1px solid #EEF2F0; margin-bottom: 4px; }
+        .search { max-width: 900px; margin: 16px auto 0; display: flex; gap: 8px; }
+        .search input { flex: 1; padding: 12px 16px; border-radius: 999px; border: none; font-size: 15px; outline: none; }
+        .search button { padding: 12px 20px; border-radius: 999px; border: none; background: #0A3F35; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .container { max-width: 900px; margin: 0 auto; padding: 16px; }
+        .filtre-titre { font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: .5px; margin: 16px 0 8px; }
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip { padding: 8px 14px; border-radius: 999px; background: #fff; border: 1px solid #d1d5db; color: #374151; text-decoration: none; font-size: 14px; transition: all .15s; }
+        .chip:hover { border-color: #12715E; }
+        .chip.active { background: #12715E; border-color: #12715E; color: #fff; }
+        .count { font-size: 13px; color: #6b7280; margin: 20px 0 10px; }
+        .cards { display: grid; gap: 12px; }
+        .card { background: #fff; border-radius: 14px; padding: 16px; text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0,0,0,.06); border: 1px solid #eef0ef; display: block; transition: box-shadow .15s; }
+        .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+        .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+        .card h3 { font-size: 17px; color: #12715E; }
+        .card .lieu { font-size: 13px; color: #6b7280; margin-top: 4px; }
+        .badge { font-size: 12px; padding: 4px 10px; border-radius: 8px; background: #E7F3EF; color: #12715E; font-weight: 600; white-space: nowrap; }
+        .dispo { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; margin-top: 10px; font-weight: 500; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; }
+        .dispo.oui { color: #15803d; } .dispo.oui .dot { background: #22c55e; }
+        .dispo.non { color: #9ca3af; } .dispo.non .dot { background: #9ca3af; }
+        .vide { text-align: center; color: #9ca3af; padding: 40px 20px; background: #fff; border-radius: 14px; }
+    </style>
+<style>
+/* === Mode sombre automatique === */
+@media (prefers-color-scheme: dark) {
+  body { background:#101713 !important; color:#e6ece9 !important; }
+  .card, .pub, .vide, .empty, .menu-pop { background:#1a241f !important; border-color:#2b3a33 !important; box-shadow:0 2px 12px rgba(0,0,0,.45) !important; }
+  h2, .card h2 { color:#5fcaa9 !important; }
+  h3, .card h3, .salon-nom, .pub-salon, .cnom, .rnom, .mnom { color:#5fcaa9 !important; }
+  .chip { background:#1a241f !important; border-color:#2b3a33 !important; color:#d4ddd9 !important; }
+  .chip.active { background:#12715E !important; border-color:#12715E !important; color:#fff !important; }
+  input, select, textarea { background:#101713 !important; border-color:#2b3a33 !important; color:#e6ece9 !important; }
+  .search input { background:#1a241f !important; }
+  .label, .lieu, .pub-date, .mdate, .hint, .count, .filtre-titre, .cspe, .pub-loc, .soon, .section { color:#9fb0aa !important; }
+  .row, .off, .srow, .lien, a.contact, .coif-top, .pub, .menu-user { border-color:#2b3a33 !important; }
+  a.contact, .lien, .menu-pop a, .desc, .pub-contenu, .mtxt, .rinfo, .cnom { color:#e6ece9 !important; }
+  .menu-pop a:hover, .actions a:hover { background:#24322c !important; }
+  .actions a { background:#24322c !important; color:#aee7d4 !important; }
+  .vide, .empty { color:#8aa29a !important; }
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312715E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cline x1='20' y1='4' x2='8.12' y2='15.88'/%3E%3Cline x1='14.47' y1='14.48' x2='20' y2='20'/%3E%3Cline x1='8.12' y1='8.12' x2='12' y2='12'/%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="header">
+        <div class="account-bar">
+            <details class="menu">
+                <summary><span class="bars"></span></summary>
+                <div class="menu-pop">
+                    {% if user.is_authenticated %}<div class="menu-user"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> {{ user.username }}</div>{% endif %}
+                    <a href="{% url 'liste_salons' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg> Accueil</a>
+                    <a href="{% url 'publications' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg> Actualités</a>
+                    <a href="{% url 'centre_aide' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Centre d'aide</a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'mon_espace' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg> Mon espace</a>
+                        <a href="{% url 'parametres' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg> Paramètres</a>
+                        <a href="{% url 'deconnexion' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Déconnexion</a>
+                    {% else %}
+                        <a href="{% url 'connexion' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> Connexion</a>
+                        <a href="{% url 'inscription' %}"><svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg> Inscription</a>
+                    {% endif %}
+                </div>
+            </details>
+        </div>
+        <div class="brand">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="6" cy="6" r="3"></circle>
+                <circle cx="6" cy="18" r="3"></circle>
+                <line x1="20" y1="4" x2="8.12" y2="15.88"></line>
+                <line x1="14.47" y1="14.48" x2="20" y2="20"></line>
+                <line x1="8.12" y1="8.12" x2="12" y2="12"></line>
+            </svg>
+            <div>
+                <h1>Coiff'Comores {% if theme %}<span title="{{ theme_nom }}" style="font-size:20px;">{{ theme }}</span>{% endif %}</h1>
+                <p>Trouvez un salon de coiffure aux Comores</p>
+            </div>
+        </div>
+        <form class="search" method="get" action="">
+            <input type="text" name="q" value="{{ q }}" placeholder="Rechercher un salon, une ville, un quartier…">
+            {% if ile_active %}<input type="hidden" name="ile" value="{{ ile_active }}">{% endif %}
+            {% if type_active %}<input type="hidden" name="type" value="{{ type_active }}">{% endif %}
+            <button type="submit">Rechercher</button>
+        </form>
+    </div>
+
+    <div class="container">
+
+        <div class="filtre-titre">Île</div>
+        <div class="chips">
+            <a class="chip {% if not ile_active %}active{% endif %}" href="?{% if type_active %}type={{ type_active }}&{% endif %}{% if q %}q={{ q }}{% endif %}">Toutes les îles</a>
+            {% for i in iles %}
+                <a class="chip {% if ile_active == i %}active{% endif %}" href="?ile={{ i }}{% if type_active %}&type={{ type_active }}{% endif %}{% if q %}&q={{ q }}{% endif %}">{{ i }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="filtre-titre">Type de salon</div>
+        <div class="chips">
+            <a class="chip {% if not type_active %}active{% endif %}" href="?{% if ile_active %}ile={{ ile_active }}&{% endif %}{% if q %}q={{ q }}{% endif %}">Tous</a>
+            {% for t in types %}
+                <a class="chip {% if type_active == t %}active{% endif %}" href="?type={{ t }}{% if ile_active %}&ile={{ ile_active }}{% endif %}{% if q %}&q={{ q }}{% endif %}">{{ t }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="count">{{ salons|length }} salon{{ salons|length|pluralize }} trouvé{{ salons|length|pluralize }}{% if q %} pour « {{ q }} »{% endif %}</div>
+
+        <div class="cards">
+            {% for salon in salons %}
+                <a class="card" href="{% url 'detail_salon' salon.id %}">
+                    <div class="card-top">
+                        <div>
+                            <h3>{{ salon.nom }}</h3>
+                            <div class="lieu">{{ salon.ile }} · {{ salon.ville }}{% if salon.quartier %} · {{ salon.quartier }}{% endif %}</div>
+                        </div>
+                        <span class="badge">{{ salon.type_salon }}</span>
+                    </div>
+                    {% if salon.disponible %}
+                        <div class="dispo oui"><span class="dot"></span> Disponible maintenant</div>
+                    {% else %}
+                        <div class="dispo non"><span class="dot"></span> Fermé</div>
+                    {% endif %}
+                </a>
+            {% empty %}
+                <div class="vide">Aucun salon ne correspond à votre recherche.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+<div id="cookie-banner" style="position:fixed;left:16px;right:16px;bottom:16px;max-width:640px;margin:0 auto;background:#0C4F42;color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:1000;font-size:14px;">
+  <span>🍪 Ce site utilise des cookies pour ameliorer votre experience.</span>
+  <span style="display:flex;gap:8px;">
+    <button onclick="refuseCookies()" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);padding:9px 16px;border-radius:999px;font-weight:600;cursor:pointer;">Refuser</button>
+    <button onclick="acceptCookies()" style="background:#fff;color:#0C4F42;border:none;padding:9px 18px;border-radius:999px;font-weight:600;cursor:pointer;">Accepter</button>
+  </span>
+</div>
+<script>
+  (function(){try{if(localStorage.getItem('cookies_choice')){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}}catch(e){}})();
+  function hideCookie(){var b=document.getElementById('cookie-banner');if(b)b.style.display='none';}
+  function acceptCookies(){try{localStorage.setItem('cookies_choice','accepted');}catch(e){}hideCookie();}
+  function refuseCookies(){try{localStorage.setItem('cookies_choice','refused');}catch(e){}hideCookie();}
+</script>
+</body>
+</html>
