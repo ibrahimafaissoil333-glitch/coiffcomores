@@ -40,7 +40,7 @@
 ## 🛠️ Technologies
 
 - **Python 3.14** · **Django**
-- **SQLite** (développement ; PostgreSQL prévu en production)
+- **PostgreSQL** (base de données)
 - **HTML / CSS** (templates Django), **Pillow** (images)
 - Système d'authentification intégré de Django
 
@@ -58,15 +58,19 @@ python3 -m venv venv
 source venv/bin/activate        # Windows : venv\Scripts\activate
 
 # 3. Installer les dépendances
-pip install django pillow
+pip install django psycopg2-binary python-dotenv pillow
 
-# 4. Appliquer les migrations
+# 4. Configurer PostgreSQL : copier .env.example en .env, y mettre vos
+# identifiants, puis créer la base de données
+createdb coiffcomores
+
+# 5. Appliquer les migrations
 python manage.py migrate
 
-# 5. Créer un compte administrateur
+# 6. Créer un compte administrateur
 python manage.py createsuperuser
 
-# 6. Lancer le serveur
+# 7. Lancer le serveur
 python manage.py runserver
 ```
 
